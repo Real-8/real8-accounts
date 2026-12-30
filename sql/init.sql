@@ -55,21 +55,25 @@ CREATE TABLE IF NOT EXISTS accounts.search_layouts (
 
 ALTER TABLE accounts.persons ENABLE ROW LEVEL SECURITY;
 ALTER TABLE accounts.persons FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS accounts_persons_tenant ON accounts.persons;
 CREATE POLICY accounts_persons_tenant ON accounts.persons
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
 ALTER TABLE accounts.favorites ENABLE ROW LEVEL SECURITY;
 ALTER TABLE accounts.favorites FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS accounts_favorites_tenant ON accounts.favorites;
 CREATE POLICY accounts_favorites_tenant ON accounts.favorites
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
 ALTER TABLE accounts.comparables ENABLE ROW LEVEL SECURITY;
 ALTER TABLE accounts.comparables FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS accounts_comparables_tenant ON accounts.comparables;
 CREATE POLICY accounts_comparables_tenant ON accounts.comparables
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
 ALTER TABLE accounts.search_layouts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE accounts.search_layouts FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS accounts_search_layouts_tenant ON accounts.search_layouts;
 CREATE POLICY accounts_search_layouts_tenant ON accounts.search_layouts
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
@@ -118,10 +122,13 @@ CREATE INDEX IF NOT EXISTS idx_accounts_outbox_unrelayed
     ON accounts.outbox (created_at) WHERE relayed = false;
 ALTER TABLE accounts.outbox ENABLE ROW LEVEL SECURITY;
 ALTER TABLE accounts.outbox FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS accounts_outbox_select ON accounts.outbox;
 CREATE POLICY accounts_outbox_select ON accounts.outbox FOR SELECT
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
+DROP POLICY IF EXISTS accounts_outbox_insert ON accounts.outbox;
 CREATE POLICY accounts_outbox_insert ON accounts.outbox FOR INSERT
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
+DROP POLICY IF EXISTS accounts_outbox_update ON accounts.outbox;
 CREATE POLICY accounts_outbox_update ON accounts.outbox FOR UPDATE
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
 
@@ -158,6 +165,7 @@ CREATE INDEX IF NOT EXISTS idx_accounts_audit_journal_unpushed
     ON accounts.audit_journal (created_at) WHERE pushed = false;
 ALTER TABLE accounts.audit_journal ENABLE ROW LEVEL SECURITY;
 ALTER TABLE accounts.audit_journal FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS accounts_audit_journal_dml ON accounts.audit_journal;
 CREATE POLICY accounts_audit_journal_dml ON accounts.audit_journal
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());

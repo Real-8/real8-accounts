@@ -60,7 +60,7 @@ Every table enables and forces row-level security on `env_id`; the handler sets 
 | `GET /v1/layouts` | `real8:accounts:workspace:read` | List saved search layouts |
 | `POST /v1/layouts` | `real8:accounts:workspace:write` | Save a search layout |
 
-The operator surface (`/v1/admin/ui/{page}` and the admin data routes) reads the same schema. Emitted events:
+The operator surface (`/v1/admin/ui/{*page}` and the admin data routes) reads the same schema; the page path is a wildcard so a two-segment page (`persons/new`) resolves. Emitted events:
 
 | Event | When |
 |---|---|
